@@ -9,6 +9,13 @@ sb4_host::os_hooks!(save_context: orig_fn_8059ab70, init_context: orig_fn_8059ad
 
 // The Wii Remotes: Galaxy 2's KPAD (channels of 1672 bytes, records of 240).
 sb4_host::pad_hooks!(probe: orig_fn_805db800, get_info_async: orig_fn_805dbb80, control_motor: orig_fn_805dbda0);
+sb4_host::speaker_hooks!(
+    control: orig_fn_805dc600,
+    is_enabled: orig_fn_805dc5b0,
+    can_send: orig_fn_805dddd0,
+    send: orig_fn_805dde60,
+    encode: orig_fn_805d1e04,
+);
 
 static PADS: sb4_host::pad::PadLibrary = sb4_host::pad::PadLibrary {
     kpad_channel0: 0x8079_a988,
@@ -21,7 +28,7 @@ static PADS: sb4_host::pad::PadLibrary = sb4_host::pad::PadLibrary {
     motor_enabled: Some(0x806f_da38),
     remote_idle: Some(0x806f_d5cc),
     nunchuk: true,
-    speaker: None,
+    speaker: Some(sb4_host::pad::Speaker { volume: 0x806f_da37 }),
     wheel: false,
 };
 
